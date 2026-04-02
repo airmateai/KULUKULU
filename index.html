@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KuluKulu Catering — International Soul & Street Food · Málaga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark:  #1B3A2D;
+      --green-mid:   #2D5A3D;
+      --green-light: #3A7A52;
+      --gold:        #C9973A;
+      --gold-light:  #E8C46A;
+      --gold-pale:   #F7E7C0;
+      --cream:       #FDF8F0;
+      --dark:        #111111;
+      --text:        #2a2a2a;
+      --white:       #ffffff;
+      --phone1:      614506399;
+      --phone2:      617675577;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ===== LANGUAGE HIDDEN ===== */
+    [data-lang] { display: none; }
+    body[data-active-lang="es"] [data-lang="es"],
+    body[data-active-lang="en"] [data-lang="en"],
+    body[data-active-lang="de"] [data-lang="de"] { display: inherit; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 72px;
+      background: rgba(27, 58, 45, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,151,58,0.3);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .nav-logo span.k1 { color: #9B59B6; }
+    .nav-logo span.k2 { color: #E74C3C; }
+    .nav-logo span.k3 { color: #F4D03F; }
+    .nav-logo span.k4 { color: #27AE60; }
+    .nav-logo span.k5 { color: #3498DB; }
+    .nav-logo span.k6 { color: #E74C3C; }
+    .nav-logo span.k7 { color: #F4D03F; }
+    .nav-logo span.k8 { color: #9B59B6; }
+    .nav-links {
+      display: flex; gap: 2rem; align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* Language switcher */
+    .lang-switcher {
+      display: flex; gap: 0.4rem; align-items: center;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid rgba(201,151,58,0.5);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover, .lang-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px; cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0e2219 0%, #1B3A2D 50%, #1a3020 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding-top: 72px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('food2.jpeg') center/cover no-repeat;
+      opacity: 0.12;
+    }
+    /* Ornamental gold lines */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 4rem 5vw;
+      max-width: 860px;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+    .hero-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-logo-text .L1 { color: #9B59B6; }
+    .hero-logo-text .L2 { color: #E74C3C; }
+    .hero-logo-text .L3 { color: #F4D03F; }
+    .hero-logo-text .L4 { color: #27AE60; }
+    .hero-logo-text .L5 { color: #3498DB; }
+    .hero-logo-text .L6 { color: #E74C3C; }
+    .hero-logo-text .L7 { color: #F4D03F; }
+    .hero-logo-text .L8 { color: #9B59B6; }
+    .hero-subtitle {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      color: rgba(255,255,255,0.9);
+      font-style: italic;
+      margin-bottom: 0.8rem;
+      line-height: 1.5;
+    }
+    .hero-location {
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+      margin-bottom: 3rem;
+    }
+    .hero-ctas {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold), #A87830);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      border-radius: 3px;
+      box-shadow: 0 8px 24px rgba(201,151,58,0.35);
+      transition: all 0.3s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(201,151,58,0.5);
+    }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #25D366;
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      border-radius: 3px;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+      transition: all 0.3s;
+      border: none; cursor: pointer;
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      background: #1ebe5a;
+      box-shadow: 0 12px 32px rgba(37,211,102,0.5);
+    }
+    .btn-whatsapp svg, .btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 6rem 5vw; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+    .section-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 1.2rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== ABOUT ===== */
+    #about { background: white; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--green-dark);
+      color: var(--gold-light);
+      padding: 1.5rem;
+      border-radius: 4px;
+      text-align: center;
+      min-width: 130px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .about-img-badge strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      display: block;
+      color: var(--gold);
+    }
+    .about-img-badge span { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .about-text p {
+      color: #555;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 2rem;
+    }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      padding: 0.8rem;
+      background: var(--cream);
+      border-radius: 4px;
+      border-left: 3px solid var(--gold);
+    }
+    .feature-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .feature-item p { font-size: 0.85rem; color: var(--text); line-height: 1.4; margin: 0; }
+    .feature-item strong { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+
+    /* ===== SERVICES ===== */
+    #services {
+      background: linear-gradient(180deg, var(--cream) 0%, white 100%);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .service-card {
+      background: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+    .service-card-img {
+      height: 220px;
+      overflow: hidden;
+    }
+    .service-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .service-card:hover .service-card-img img { transform: scale(1.05); }
+    .service-card-body { padding: 1.8rem; }
+    .service-card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--green-dark);
+      margin-bottom: 0.7rem;
+    }
+    .service-card p { font-size: 0.92rem; color: #666; line-height: 1.65; }
+    .service-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 1px;
+    }
+
+    /* ===== MENU ===== */
+    #menu { background: var(--green-dark); }
+    #menu .section-title { color: var(--gold-light); }
+    #menu .section-tag { color: var(--gold); }
+    .menu-intro {
+      text-align: center;
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      max-width: 1100px; margin: 0 auto 3rem;
+    }
+    .menu-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,151,58,0.2);
+      border-radius: 4px;
+      padding: 1.4rem 1.6rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .menu-item:hover {
+      background: rgba(201,151,58,0.12);
+      border-color: var(--gold);
+    }
+    .menu-num {
+      font-size: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1;
+      min-width: 2rem;
+    }
+    .menu-item-text h4 {
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .menu-item-text p { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 0.2rem; }
+    .menu-badges {
+      display: flex; gap: 0.8rem; justify-content: center;
+      flex-wrap: wrap; margin-top: 2rem;
+    }
+    .menu-badge {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .menu-note {
+      text-align: center;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      line-height: 1.6;
+    }
+    .price-highlight {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+      margin: 0.5rem;
+    }
+
+    /* ===== GALLERY ===== */
+    #gallery { background: white; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 12px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .gallery-item {
+      overflow: hidden; border-radius: 4px;
+      position: relative;
+    }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(27,58,45,0.6) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ===== HALAL BANNER ===== */
+    .halal-banner {
+      background: linear-gradient(135deg, #8B6914, #C9973A, #8B6914);
+      padding: 2.5rem 5vw;
+      text-align: center;
+    }
+    .halal-banner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .halal-banner p { color: rgba(0,0,0,0.7); font-size: 0.95rem; }
+    .halal-icons { display: flex; gap: 2rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+    .halal-icon {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0.05em;
+    }
+    .halal-icon span { font-size: 1.4rem; }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--cream); }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      max-width: 1100px; margin: 0 auto;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+    }
+    .contact-info p {
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .contact-detail {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .contact-detail-icon {
+      width: 46px; height: 46px;
+      background: var(--green-dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .contact-detail-text strong { display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+    .contact-detail-text span { font-size: 1rem; color: var(--text); font-weight: 500; }
+    .contact-detail-text a:hover { color: var(--gold); }
+
+    .whatsapp-cards {
+      display: grid; gap: 1rem; margin-top: 2rem;
+    }
+    .wa-card {
+      display: flex; align-items: center; gap: 1rem;
+      background: #25D366;
+      color: white;
+      border-radius: 6px;
+      padding: 1.1rem 1.5rem;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .wa-card:hover { background: #1ebe5a; transform: translateX(4px); }
+    .wa-card svg { width: 28px; height: 28px; flex-shrink: 0; }
+    .wa-card div strong { display: block; font-size: 1.05rem; }
+    .wa-card div span { font-size: 0.82rem; opacity: 0.85; }
+
+    /* Contact Form */
+    .contact-form-wrap {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+    .contact-form-wrap h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--green-dark);
+      margin-bottom: 1.8rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fafafa;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--green-mid); background: white; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover {
+      background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+      box-shadow: 0 6px 20px rgba(27,58,45,0.3);
+    }
+
+    /* ===== FLOATING WHATSAPP ===== */
+    .float-wa {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 999;
+      background: #25D366;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,0.65); }
+    .float-wa svg { width: 32px; height: 32px; }
+    .float-wa-tooltip {
+      position: absolute;
+      right: 70px;
+      background: var(--dark);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(8px);
+      transition: all 0.2s;
+    }
+    .float-wa:hover .float-wa-tooltip { opacity: 1; transform: translateX(0); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0d1f16;
+      color: rgba(255,255,255,0.6);
+      padding: 4rem 5vw 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4rem;
+      max-width: 1100px; margin: 0 auto 3rem;
+    }
+    .footer-brand .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand .logo-text .f1 { color: #9B59B6; }
+    .footer-brand .logo-text .f2 { color: #E74C3C; }
+    .footer-brand .logo-text .f3 { color: #F4D03F; }
+    .footer-brand .logo-text .f4 { color: #27AE60; }
+    .footer-brand .logo-text .f5 { color: #3498DB; }
+    .footer-brand .logo-text .f6 { color: #E74C3C; }
+    .footer-brand .logo-text .f7 { color: #F4D03F; }
+    .footer-brand .logo-text .f8 { color: #9B59B6; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 260px; margin-top: 0.8rem; }
+    .footer-col h4 {
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .social-links { display: flex; gap: 0.8rem; margin-top: 1rem; }
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(201,151,58,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+      font-size: 0.8rem;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom .gold { color: var(--gold); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-wrap img { height: 360px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: auto; grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 4vw; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 1.5rem; }
+      .about-features { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile nav */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(27,58,45,0.98);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem 5vw 2rem;
+      z-index: 999;
+      flex-direction: column;
+      gap: 1.2rem;
+      border-bottom: 1px solid rgba(201,151,58,0.2);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      letter-spacing: 0.05em;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-inner > * {
+      animation: fadeInUp 0.7s ease both;
+    }
+    .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-inner > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-inner > *:nth-child(4) { animation-delay: 0.4s; }
+    .hero-inner > *:nth-child(5) { animation-delay: 0.5s; }
+    .hero-inner > *:nth-child(6) { animation-delay: 0.6s; }
+  </style>
+</head>
+<body data-active-lang="es">
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="nav-logo">
+    <span class="k1">K</span><span class="k2">U</span><span class="k3">L</span><span class="k4">U</span><span class="k5">K</span><span class="k6">U</span><span class="k7">L</span><span class="k8">U</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#about" data-lang="es">Nosotros</a><a href="#about" data-lang="en">About</a><a href="#about" data-lang="de">Über uns</a></li>
+    <li><a href="#services" data-lang="es">Servicios</a><a href="#services" data-lang="en">Services</a><a href="#services" data-lang="de">Leistungen</a></li>
+    <li><a href="#menu" data-lang="es">Menú</a><a href="#menu" data-lang="en">Menu</a><a href="#menu" data-lang="de">Speisekarte</a></li>
+    <li><a href="#gallery" data-lang="es">Galería</a><a href="#gallery" data-lang="en">Gallery</a><a href="#gallery" data-lang="de">Galerie</a></li>
+    <li><a href="#contact" data-lang="es">Contacto</a><a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="de">Kontakt</a></li>
+  </ul>
+
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()" data-lang="es">Nosotros</a><a href="#about" onclick="closeMenu()" data-lang="en">About</a><a href="#about" onclick="closeMenu()" data-lang="de">Über uns</a>
+  <a href="#services" onclick="closeMenu()" data-lang="es">Servicios</a><a href="#services" onclick="closeMenu()" data-lang="en">Services</a><a href="#services" onclick="closeMenu()" data-lang="de">Leistungen</a>
+  <a href="#menu" onclick="closeMenu()" data-lang="es">Menú</a><a href="#menu" onclick="closeMenu()" data-lang="en">Menu</a><a href="#menu" onclick="closeMenu()" data-lang="de">Speisekarte</a>
+  <a href="#gallery" onclick="closeMenu()" data-lang="es">Galería</a><a href="#gallery" onclick="closeMenu()" data-lang="en">Gallery</a><a href="#gallery" onclick="closeMenu()" data-lang="de">Galerie</a>
+  <a href="#contact" onclick="closeMenu()" data-lang="es">Contacto</a><a href="#contact" onclick="closeMenu()" data-lang="en">Contact</a><a href="#contact" onclick="closeMenu()" data-lang="de">Kontakt</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <span class="hero-badge" data-lang="es">✦ Catering Premium · Málaga, Andalucía ✦</span>
+    <span class="hero-badge" data-lang="en">✦ Premium Catering · Málaga, Andalucía ✦</span>
+    <span class="hero-badge" data-lang="de">✦ Premium Catering · Málaga, Andalucía ✦</span>
+
+    <div class="hero-logo-text">
+      <span class="L1">K</span><span class="L2">U</span><span class="L3">L</span><span class="L4">U</span><span class="L5">K</span><span class="L6">U</span><span class="L7">L</span><span class="L8">U</span>
+    </div>
+
+    <p class="hero-subtitle">International Soul &amp; Street Food</p>
+
+    <p class="hero-tagline" data-lang="es">Sabores del mundo para tus momentos más especiales</p>
+    <p class="hero-tagline" data-lang="en">World flavours for your most special moments</p>
+    <p class="hero-tagline" data-lang="de">Weltgeschmack für Ihre besonderen Momente</p>
+
+    <p class="hero-location">📍 Málaga · Andalucía · España</p>
+
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span data-lang="es">Solicitar Presupuesto</span>
+        <span data-lang="en">Request a Quote</span>
+        <span data-lang="de">Angebot anfragen</span>
+      </a>
+      <a href="https://wa.me/34614506399" target="_blank" class="btn-whatsapp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="catering.jpeg" alt="KuluKulu Catering Árabe" loading="lazy"/>
+      <div class="about-img-badge">
+        <strong>100%</strong>
+        <span>Halal</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-header" style="text-align:left; margin-bottom:1.5rem;">
+        <span class="section-tag" data-lang="es">Nuestra Historia</span>
+        <span class="section-tag" data-lang="en">Our Story</span>
+        <span class="section-tag" data-lang="de">Unsere Geschichte</span>
+        <h2 class="section-title" data-lang="es">Fusión de Culturas en cada Bocado</h2>
+        <h2 class="section-title" data-lang="en">Fusion of Cultures in Every Bite</h2>
+        <h2 class="section-title" data-lang="de">Kulturen-Fusion in jedem Bissen</h2>
+        <div class="section-divider" style="margin:1.2rem 0 0;"></div>
+      </div>
+
+      <p data-lang="es">KuluKulu nació con una misión: llevar los sabores más auténticos del mundo a Málaga. Con raíces en Stuttgart y pasión por la gastronomía internacional, hemos creado un servicio de catering premium que une cocina árabe, mediterránea y street food global en una experiencia única e irrepetible.</p>
+      <p data-lang="en">KuluKulu was born with a mission: to bring the most authentic world flavours to Málaga. Rooted in Stuttgart and driven by passion for international cuisine, we have created a premium catering service that blends Arab, Mediterranean and global street food into a unique experience.</p>
+      <p data-lang="de">KuluKulu wurde mit einer Mission gegründet: die authentischsten Weltaromen nach Málaga zu bringen. Mit Wurzeln in Stuttgart und Leidenschaft für internationale Küche haben wir einen Premium-Cateringservice geschaffen, der arabische, mediterrane und globale Street-Food-Küche vereint.</p>
+
+      <p data-lang="es">Nuestro submarca <strong>JENEEN (جنين)</strong> especializada en catering árabe es la elección preferida para bodas, pedidas de mano y eventos de empresa en toda Andalucía.</p>
+      <p data-lang="en">Our sub-brand <strong>JENEEN (جنين)</strong>, specialised in Arab catering, is the preferred choice for weddings, engagements and corporate events throughout Andalucía.</p>
+      <p data-lang="de">Unsere Submarke <strong>JENEEN (جنين)</strong>, spezialisiert auf arabisches Catering, ist die bevorzugte Wahl für Hochzeiten, Verlobungen und Firmenveranstaltungen in ganz Andalucía.</p>
+
+      <div class="about-features">
+        <div class="feature-item">
+          <span class="feature-icon">🌍</span>
+          <p><strong data-lang="es">Internacional</strong><strong data-lang="en">International</strong><strong data-lang="de">International</strong>
+          <span data-lang="es">Cocina de 5 continentes</span><span data-lang="en">Cuisine from 5 continents</span><span data-lang="de">Küche von 5 Kontinenten</span></p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">✅</span>
+          <p><strong>Halal Certified</strong>
+          <span data-lang="es">Todos nuestros productos</span><span data-lang="en">All our products</span><span data-lang="de">Alle unsere Produkte</span></p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🌱</span>
+          <p><strong data-lang="es">Vegano & Sin Gluten</strong><strong data-lang="en">Vegan & Gluten Free</strong><strong data-lang="de">Vegan & Glutenfrei</strong>
+          <span data-lang="es">Opciones para todos</span><span data-lang="en">Options for everyone</span><span data-lang="de">Optionen für alle</span></p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🏆</span>
+          <p><strong data-lang="es">Calidad Premium</strong><strong data-lang="en">Premium Quality</strong><strong data-lang="de">Premium Qualität</strong>
+          <span data-lang="es">Ingredientes frescos y selectos</span><span data-lang="en">Fresh, selected ingredients</span><span data-lang="de">Frische, ausgewählte Zutaten</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="section-header">
+    <span class="section-tag" data-lang="es">Lo Que Ofrecemos</span>
+    <span class="section-tag" data-lang="en">What We Offer</span>
+    <span class="section-tag" data-lang="de">Was Wir Bieten</span>
+    <h2 class="section-title" data-lang="es">Servicios de Catering</h2>
+    <h2 class="section-title" data-lang="en">Catering Services</h2>
+    <h2 class="section-title" data-lang="de">Catering Leistungen</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="catering.jpeg" alt="Bodas y Eventos" loading="lazy"/>
+      </div>
+      <div class="service-card-body">
+        <div class="service-card-icon">💍</div>
+        <h3 data-lang="es">Bodas & Pedidas de Mano</h3>
+        <h3 data-lang="en">Weddings & Engagements</h3>
+        <h3 data-lang="de">Hochzeiten & Verlobungen</h3>
+        <p data-lang="es">Hacemos de tu día especial un banquete inolvidable con presentaciones de lujo, decoración oriental y sabores que emocionan.</p>
+        <p data-lang="en">We turn your special day into an unforgettable feast with luxury presentations, oriental décor and flavours that move you.</p>
+        <p data-lang="de">Wir machen Ihren besonderen Tag zu einem unvergesslichen Festmahl mit Luxuspräsentationen, orientalischem Dekor und bewegenden Aromen.</p>
+        <span class="service-tag" data-lang="es">Desde 20 personas</span>
+        <span class="service-tag" data-lang="en">From 20 guests</span>
+        <span class="service-tag" data-lang="de">Ab 20 Personen</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="food2.jpeg" alt="Eventos Corporativos" loading="lazy"/>
+      </div>
+      <div class="service-card-body">
+        <div class="service-card-icon">🏢</div>
+        <h3 data-lang="es">Eventos Corporativos</h3>
+        <h3 data-lang="en">Corporate Events</h3>
+        <h3 data-lang="de">Firmenveranstaltungen</h3>
+        <p data-lang="es">Catering empresarial con entrega directa en tu oficina o sala de reuniones. Platos frescos, variados y listos para impresionar.</p>
+        <p data-lang="en">Corporate catering with direct delivery to your office or meeting room. Fresh, varied dishes ready to impress.</p>
+        <p data-lang="de">Firmen-Catering mit direkter Lieferung ins Büro oder den Besprechungsraum. Frische, abwechslungsreiche Gerichte zum Beeindrucken.</p>
+        <span class="service-tag" data-lang="es">Entrega en oficina</span>
+        <span class="service-tag" data-lang="en">Office delivery</span>
+        <span class="service-tag" data-lang="de">Bürolieferung</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="food1.jpeg" alt="Eventos Privados" loading="lazy"/>
+      </div>
+      <div class="service-card-body">
+        <div class="service-card-icon">🎉</div>
+        <h3 data-lang="es">Fiestas Privadas</h3>
+        <h3 data-lang="en">Private Parties</h3>
+        <h3 data-lang="de">Privatveranstaltungen</h3>
+        <p data-lang="es">Cumpleaños, reuniones familiares, cenas íntimas… adaptamos cada menú al evento con detalle y elegancia.</p>
+        <p data-lang="en">Birthdays, family gatherings, intimate dinners… we tailor every menu to the event with detail and elegance.</p>
+        <p data-lang="de">Geburtstage, Familienfeiern, intime Dinners… wir passen jedes Menü detailgenau und elegant ans Event an.</p>
+        <span class="service-tag" data-lang="es">100% personalizable</span>
+        <span class="service-tag" data-lang="en">Fully customisable</span>
+        <span class="service-tag" data-lang="de">Voll anpassbar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu">
+  <div class="section-header">
+    <span class="section-tag" data-lang="es">Nuestros Platos</span>
+    <span class="section-tag" data-lang="en">Our Dishes</span>
+    <span class="section-tag" data-lang="de">Unsere Gerichte</span>
+    <h2 class="section-title" data-lang="es">Menú Internacional</h2>
+    <h2 class="section-title" data-lang="en">International Menu</h2>
+    <h2 class="section-title" data-lang="de">Internationale Speisekarte</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <p class="menu-intro" data-lang="es">Cada día seleccionamos 2 platos principales disponibles. Pídelos solos o en menú completo con Hummus, Ensalada y Bebida.</p>
+  <p class="menu-intro" data-lang="en">Every day we select 2 available main courses. Order them alone or as a full menu with Hummus, Salad and Drink.</p>
+  <p class="menu-intro" data-lang="de">Täglich wählen wir 2 verfügbare Hauptgerichte aus. Bestellen Sie sie einzeln oder als komplettes Menü mit Hummus, Salat und Getränk.</p>
+
+  <div class="menu-grid">
+    <div class="menu-item">
+      <span class="menu-num">1</span>
+      <div class="menu-item-text">
+        <h4>Couscous</h4>
+        <p data-lang="es">Clásico norteafricano</p>
+        <p data-lang="en">North African classic</p>
+        <p data-lang="de">Nordafrikanischer Klassiker</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">2</span>
+      <div class="menu-item-text">
+        <h4>Freekeh</h4>
+        <p data-lang="es">Trigo verde ahumado</p>
+        <p data-lang="en">Smoky green wheat</p>
+        <p data-lang="de">Geräucherter grüner Weizen</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">3</span>
+      <div class="menu-item-text">
+        <h4>Chilli</h4>
+        <p data-lang="es">Intenso y especiado</p>
+        <p data-lang="en">Intense and spiced</p>
+        <p data-lang="de">Intensiv und würzig</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">4</span>
+      <div class="menu-item-text">
+        <h4>KK Superdahl</h4>
+        <p data-lang="es">Lentejas KuluKulu</p>
+        <p data-lang="en">KuluKulu lentils</p>
+        <p data-lang="de">KuluKulu Linsen</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">5</span>
+      <div class="menu-item-text">
+        <h4>Bolognese</h4>
+        <p data-lang="es">Al estilo italiano</p>
+        <p data-lang="en">Italian style</p>
+        <p data-lang="de">Italienische Art</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">6</span>
+      <div class="menu-item-text">
+        <h4>Curry</h4>
+        <p data-lang="es">Cremoso y aromático</p>
+        <p data-lang="en">Creamy and aromatic</p>
+        <p data-lang="de">Cremig und aromatisch</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">7</span>
+      <div class="menu-item-text">
+        <h4>Tajeen</h4>
+        <p data-lang="es">Estofado marroquí</p>
+        <p data-lang="en">Moroccan stew</p>
+        <p data-lang="de">Marokkanischer Eintopf</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">8</span>
+      <div class="menu-item-text">
+        <h4>Kuftah</h4>
+        <p data-lang="es">Albóndigas orientales</p>
+        <p data-lang="en">Oriental meatballs</p>
+        <p data-lang="de">Orientalische Fleischbällchen</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">9</span>
+      <div class="menu-item-text">
+        <h4>Málaga Clássico</h4>
+        <p data-lang="es">Sabor malagueño</p>
+        <p data-lang="en">Málaga flavour</p>
+        <p data-lang="de">Málaga Geschmack</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">10</span>
+      <div class="menu-item-text">
+        <h4>Hummus</h4>
+        <p data-lang="es">Casero & cremoso</p>
+        <p data-lang="en">Homemade & creamy</p>
+        <p data-lang="de">Hausgemacht & cremig</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-num">11</span>
+      <div class="menu-item-text">
+        <h4 data-lang="es">Ensalada</h4>
+        <h4 data-lang="en">Salad</h4>
+        <h4 data-lang="de">Salat</h4>
+        <p data-lang="es">Fresca de temporada</p>
+        <p data-lang="en">Fresh seasonal</p>
+        <p data-lang="de">Frisch saisonal</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-badges">
+    <span class="menu-badge">✅ Halal</span>
+    <span class="menu-badge">🌱 <span data-lang="es">Vegano</span><span data-lang="en">Vegan</span><span data-lang="de">Vegan</span></span>
+    <span class="menu-badge">🌾 Gluten Free</span>
+  </div>
+
+  <p class="menu-note" data-lang="es">
+    🔥 Oferta especial de lanzamiento — Todos los platos principales desde <span class="price-highlight">10€</span><br/>
+    Menú completo con Hummus + Ensalada + Bebida · Consulta precios para grupos y catering privado
+  </p>
+  <p class="menu-note" data-lang="en">
+    🔥 Special launch offer — All main courses from <span class="price-highlight">10€</span><br/>
+    Full menu with Hummus + Salad + Drink · Ask about group and private catering prices
+  </p>
+  <p class="menu-note" data-lang="de">
+    🔥 Spezielles Einführungsangebot — Alle Hauptgerichte ab <span class="price-highlight">10€</span><br/>
+    Komplettes Menü mit Hummus + Salat + Getränk · Fragen Sie nach Gruppen- und Privat-Catering-Preisen
+  </p>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="section-header">
+    <span class="section-tag" data-lang="es">Nuestro Trabajo</span>
+    <span class="section-tag" data-lang="en">Our Work</span>
+    <span class="section-tag" data-lang="de">Unsere Arbeit</span>
+    <h2 class="section-title" data-lang="es">Galería de Eventos</h2>
+    <h2 class="section-title" data-lang="en">Events Gallery</h2>
+    <h2 class="section-title" data-lang="de">Veranstaltungsgalerie</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="gallery-grid" style="max-width:1100px;margin:0 auto;">
+    <div class="gallery-item">
+      <img src="food1.jpeg" alt="Catering árabe" loading="lazy"/>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="food2.jpeg" alt="Mesa de catering" loading="lazy"/>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="catering.jpeg" alt="Catering evento" loading="lazy"/>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="logo.jpeg" alt="KuluKulu" loading="lazy" style="object-position:center;"/>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="menu.jpeg" alt="Menú KuluKulu" loading="lazy"/>
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HALAL BANNER ===== -->
+<div class="halal-banner">
+  <h3 data-lang="es">Certificado Halal · Opciones Veganas · Sin Gluten</h3>
+  <h3 data-lang="en">Halal Certified · Vegan Options · Gluten Free</h3>
+  <h3 data-lang="de">Halal Zertifiziert · Vegane Optionen · Glutenfrei</h3>
+  <div class="halal-icons">
+    <span class="halal-icon"><span>☪️</span> Halal</span>
+    <span class="halal-icon"><span>🌱</span> <span data-lang="es">Vegano</span><span data-lang="en">Vegan</span><span data-lang="de">Vegan</span></span>
+    <span class="halal-icon"><span>🌾</span> Gluten Free</span>
+    <span class="halal-icon"><span>🍽️</span> <span data-lang="es">Delivery a domicilio</span><span data-lang="en">Home delivery</span><span data-lang="de">Lieferung nach Hause</span></span>
+  </div>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-tag" data-lang="es">Hablemos</span>
+    <span class="section-tag" data-lang="en">Let's Talk</span>
+    <span class="section-tag" data-lang="de">Sprechen Wir</span>
+    <h2 class="section-title" data-lang="es">Contacta Con Nosotros</h2>
+    <h2 class="section-title" data-lang="en">Contact Us</h2>
+    <h2 class="section-title" data-lang="de">Kontaktieren Sie Uns</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="contact-wrapper">
+    <!-- Info -->
+    <div class="contact-info">
+      <h3 data-lang="es">Estamos en Málaga</h3>
+      <h3 data-lang="en">We're in Málaga</h3>
+      <h3 data-lang="de">Wir sind in Málaga</h3>
+      <p data-lang="es">Cuéntanos tu evento, el número de invitados y tus preferencias. Te responderemos a la mayor brevedad con un presupuesto personalizado sin compromiso.</p>
+      <p data-lang="en">Tell us about your event, the number of guests and your preferences. We'll get back to you as soon as possible with a personalised, no-obligation quote.</p>
+      <p data-lang="de">Erzählen Sie uns von Ihrer Veranstaltung, der Gästezahl und Ihren Wünschen. Wir melden uns schnellstmöglich mit einem unverbindlichen, personalisierten Angebot.</p>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📱</div>
+        <div class="contact-detail-text">
+          <strong data-lang="es">TELÉFONO 1</strong>
+          <strong data-lang="en">PHONE 1</strong>
+          <strong data-lang="de">TELEFON 1</strong>
+          <span><a href="tel:+34614506399">614 50 63 99</a></span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📱</div>
+        <div class="contact-detail-text">
+          <strong data-lang="es">TELÉFONO 2</strong>
+          <strong data-lang="en">PHONE 2</strong>
+          <strong data-lang="de">TELEFON 2</strong>
+          <span><a href="tel:+34617675577">617 67 55 77</a></span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong data-lang="es">UBICACIÓN</strong>
+          <strong data-lang="en">LOCATION</strong>
+          <strong data-lang="de">STANDORT</strong>
+          <span>Málaga, Andalucía</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📸</div>
+        <div class="contact-detail-text">
+          <strong>INSTAGRAM</strong>
+          <span><a href="https://www.instagram.com/kulukulufood/" target="_blank">@kulukulufood</a></span>
+        </div>
+      </div>
+
+      <div class="whatsapp-cards">
+        <a href="https://wa.me/34614506399" target="_blank" class="wa-card">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div>
+            <strong>614 50 63 99</strong>
+            <span data-lang="es">Escríbenos por WhatsApp</span>
+            <span data-lang="en">Chat with us on WhatsApp</span>
+            <span data-lang="de">Schreib uns auf WhatsApp</span>
+          </div>
+        </a>
+        <a href="https://wa.me/34617675577" target="_blank" class="wa-card">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div>
+            <strong>617 67 55 77</strong>
+            <span data-lang="es">Escríbenos por WhatsApp</span>
+            <span data-lang="en">Chat with us on WhatsApp</span>
+            <span data-lang="de">Schreib uns auf WhatsApp</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form-wrap">
+      <h3 data-lang="es">Solicitar Presupuesto</h3>
+      <h3 data-lang="en">Request a Quote</h3>
+      <h3 data-lang="de">Angebot Anfordern</h3>
+
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-lang="es">Nombre</label>
+            <label data-lang="en">Name</label>
+            <label data-lang="de">Name</label>
+            <input type="text" placeholder="Tu nombre" required/>
+          </div>
+          <div class="form-group">
+            <label data-lang="es">Teléfono</label>
+            <label data-lang="en">Phone</label>
+            <label data-lang="de">Telefon</label>
+            <input type="tel" placeholder="+34 600 000 000"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="correo@ejemplo.com" required/>
+        </div>
+        <div class="form-group">
+          <label data-lang="es">Tipo de Evento</label>
+          <label data-lang="en">Event Type</label>
+          <label data-lang="de">Veranstaltungsart</label>
+          <select>
+            <option value="" data-lang="es">Selecciona...</option>
+            <option value="" data-lang="en">Select...</option>
+            <option value="" data-lang="de">Auswählen...</option>
+            <option data-lang="es">Boda</option><option data-lang="en">Wedding</option><option data-lang="de">Hochzeit</option>
+            <option data-lang="es">Pedida de mano</option><option data-lang="en">Engagement</option><option data-lang="de">Verlobung</option>
+            <option data-lang="es">Evento corporativo</option><option data-lang="en">Corporate event</option><option data-lang="de">Firmenevent</option>
+            <option data-lang="es">Fiesta privada</option><option data-lang="en">Private party</option><option data-lang="de">Privatfeier</option>
+            <option data-lang="es">Otro</option><option data-lang="en">Other</option><option data-lang="de">Sonstiges</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-lang="es">Nº de Invitados</label>
+            <label data-lang="en">No. of Guests</label>
+            <label data-lang="de">Gästezahl</label>
+            <input type="number" placeholder="30" min="1"/>
+          </div>
+          <div class="form-group">
+            <label data-lang="es">Fecha del Evento</label>
+            <label data-lang="en">Event Date</label>
+            <label data-lang="de">Veranstaltungsdatum</label>
+            <input type="date"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-lang="es">Mensaje</label>
+          <label data-lang="en">Message</label>
+          <label data-lang="de">Nachricht</label>
+          <textarea data-lang="es" placeholder="Cuéntanos más sobre tu evento, necesidades especiales, alergias..."></textarea>
+          <textarea data-lang="en" placeholder="Tell us more about your event, special needs, allergies..."></textarea>
+          <textarea data-lang="de" placeholder="Erzählen Sie uns mehr über Ihr Event, besondere Anforderungen, Allergien..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          <span data-lang="es">Enviar Solicitud</span>
+          <span data-lang="en">Send Request</span>
+          <span data-lang="de">Anfrage Senden</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">
+        <span class="f1">K</span><span class="f2">U</span><span class="f3">L</span><span class="f4">U</span><span class="f5">K</span><span class="f6">U</span><span class="f7">L</span><span class="f8">U</span>
+      </div>
+      <p style="font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.8rem;">International Soul &amp; Street Food</p>
+      <p data-lang="es">Catering premium en Málaga con sabores internacionales, cocina halal y experiencias gastronómicas únicas.</p>
+      <p data-lang="en">Premium catering in Málaga with international flavours, halal cuisine and unique gastronomic experiences.</p>
+      <p data-lang="de">Premium-Catering in Málaga mit internationalen Aromen, Halal-Küche und einzigartigen gastronomischen Erlebnissen.</p>
+      <div class="social-links" style="margin-top:1.5rem;">
+        <a href="https://www.instagram.com/kulukulufood/" target="_blank" class="social-link" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/34614506399" target="_blank" class="social-link" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-lang="es">Servicios</h4>
+      <h4 data-lang="en">Services</h4>
+      <h4 data-lang="de">Leistungen</h4>
+      <ul>
+        <li><a href="#services" data-lang="es">Bodas & Eventos</a><a href="#services" data-lang="en">Weddings & Events</a><a href="#services" data-lang="de">Hochzeiten & Events</a></li>
+        <li><a href="#services" data-lang="es">Catering Corporativo</a><a href="#services" data-lang="en">Corporate Catering</a><a href="#services" data-lang="de">Firmen-Catering</a></li>
+        <li><a href="#services" data-lang="es">Fiestas Privadas</a><a href="#services" data-lang="en">Private Parties</a><a href="#services" data-lang="de">Privatfeiern</a></li>
+        <li><a href="#menu" data-lang="es">Menú Internacional</a><a href="#menu" data-lang="en">International Menu</a><a href="#menu" data-lang="de">Int. Speisekarte</a></li>
+        <li><a href="#services" data-lang="es">Catering Árabe JENEEN</a><a href="#services" data-lang="en">Arab Catering JENEEN</a><a href="#services" data-lang="de">Arab. Catering JENEEN</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-lang="es">Contacto</h4>
+      <h4 data-lang="en">Contact</h4>
+      <h4 data-lang="de">Kontakt</h4>
+      <ul>
+        <li><a href="tel:+34614506399">📞 614 50 63 99</a></li>
+        <li><a href="tel:+34617675577">📞 617 67 55 77</a></li>
+        <li><a href="https://wa.me/34614506399" target="_blank">💬 WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/kulukulufood/" target="_blank">📸 @kulukulufood</a></li>
+        <li><a href="#contact">📍 Málaga, Andalucía</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 <span class="gold">KuluKulu</span> · International Soul & Street Food · Málaga</span>
+    <span data-lang="es">Hecho con ❤️ en Málaga</span>
+    <span data-lang="en">Made with ❤️ in Málaga</span>
+    <span data-lang="de">Mit ❤️ in Málaga gemacht</span>
+  </div>
+</footer>
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+<a href="https://wa.me/34614506399" target="_blank" class="float-wa" title="WhatsApp">
+  <div class="float-wa-tooltip" data-lang="es">¡Escríbenos!</div>
+  <div class="float-wa-tooltip" data-lang="en">Chat with us!</div>
+  <div class="float-wa-tooltip" data-lang="de">Schreib uns!</div>
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // Language switcher
+  function setLang(lang) {
+    document.body.setAttribute('data-active-lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Contact form → WhatsApp
+  function handleSubmit(e) {
+    e.preventDefault();
+    const f = e.target;
+    const nombre   = f.querySelector('input[type="text"]').value.trim();
+    const telefono = f.querySelector('input[type="tel"]').value.trim();
+    const email    = f.querySelector('input[type="email"]').value.trim();
+    const evento   = f.querySelector('select').value.trim();
+    const invitados= f.querySelectorAll('input[type="number"]')[0]?.value.trim() || '';
+    const fecha    = f.querySelector('input[type="date"]').value;
+    const mensaje  = f.querySelector('textarea:not([style*="display: none"]):not([style*="display:none"])');
+    const texto    = mensaje ? mensaje.value.trim() : '';
+
+    const lang = document.body.getAttribute('data-active-lang');
+    let wa;
+    if (lang === 'en') {
+      wa = `Hello KuluKulu! 👋\n\n*Name:* ${nombre}\n*Phone:* ${telefono || '-'}\n*Email:* ${email}\n*Event type:* ${evento || '-'}\n*Guests:* ${invitados || '-'}\n*Date:* ${fecha || '-'}\n*Message:* ${texto || '-'}\n\nPlease send me a quote. Thank you!`;
+    } else if (lang === 'de') {
+      wa = `Hallo KuluKulu! 👋\n\n*Name:* ${nombre}\n*Telefon:* ${telefono || '-'}\n*E-Mail:* ${email}\n*Veranstaltung:* ${evento || '-'}\n*Gäste:* ${invitados || '-'}\n*Datum:* ${fecha || '-'}\n*Nachricht:* ${texto || '-'}\n\nBitte senden Sie mir ein Angebot. Danke!`;
+    } else {
+      wa = `¡Hola KuluKulu! 👋\n\n*Nombre:* ${nombre}\n*Teléfono:* ${telefono || '-'}\n*Email:* ${email}\n*Tipo de evento:* ${evento || '-'}\n*Invitados:* ${invitados || '-'}\n*Fecha:* ${fecha || '-'}\n*Mensaje:* ${texto || '-'}\n\nMe gustaría recibir un presupuesto. ¡Gracias!`;
+    }
+
+    const url = 'https://wa.me/34614506399?text=' + encodeURIComponent(wa);
+    window.open(url, '_blank');
+    f.reset();
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .menu-item, .gallery-item, .feature-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
